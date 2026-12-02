@@ -3,3 +3,4 @@
 
 .account{position:fixed;inset:8vh auto auto 50%;transform:translateX(-50%);z-index:10;width:min(450px,94vw);max-height:85vh;overflow:auto;box-shadow:0 12px 60px #0003}
 .board{display:grid;grid-template-columns:repeat(7,minmax(210px,1fr));gap:12px;overflow-x:auto;margin-top:18px;padding-bottom:16px}.board>section{min-height:180px;padding:12px;border:1px solid var(--line);border-radius:10px}.board article{margin:8px 0}.board select{width:100%;margin-top:8px}.evidence{max-height:180px;overflow:auto}.account .row input[type=number]{width:85px}
+.report{margin-top:16px}.report section{padding:14px 0;border-top:1px solid var(--line)}.report ul{list-style:disc;padding-left:22px}@media print{.report{border:0;break-inside:auto}.report h2{break-after:avoid}.report li{break-inside:avoid}.notice{display:none}}
