@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";import {score} from "./metrics";test("Pain Score перераспределяет отсутствующие веса",()=>{assert.equal(score([100,100,100,null],[35,30,20,15]),100);assert.equal(score([0,100,0,0],[35,30,20,15]),30)})
