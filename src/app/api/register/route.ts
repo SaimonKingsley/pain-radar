@@ -1,0 +1,2 @@
+import {body,allowed} from "../../../lib/http";import {db} from "../../../lib/db";import {hash,login} from "../../../lib/session";
+export async function POST(req:Request){if(!allowed("register",20))return new Response(null,{status:429});try{const {email,password}=login.parse(await body(req,4000));await db().user.create({data:{email,password:await hash(password)}});return Response.json({ok:true})}catch{return Response.json({error:"Не удалось зарегистрировать аккаунт. Проверьте адрес и пароль."},{status:400})}}

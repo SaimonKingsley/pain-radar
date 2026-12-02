@@ -1,0 +1,2 @@
+import test from "node:test"; import assert from "node:assert/strict"; import {demo} from "./demo";
+test("Демо воспроизводимо, содержит четыре продукта и точные цитаты",()=>{const rows=demo(new Date(0));assert.equal(rows.length,720);assert.equal(new Set(rows.map(r=>r.product)).size,4);assert.deepEqual(rows,demo(new Date(0)));for(const r of rows)for(const p of r.analysis.problems)assert.ok(r.text.includes(p.quote));});

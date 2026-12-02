@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id String @id @default(cuid())
+  email String @unique
+  password String
+  projects Project[]
+}
+model Project {
+  id String @id @default(cuid())
+  ownerId String
+  owner User @relation(fields:[ownerId], references:[id])
+  name String
+  industry String
+  description String @default("")
+  audience String @default("")
+  website String @default("")
+  competitors String[]
+  weights Float[] @default([35,30,20,15])
+  synthetic Boolean @default(false)
+  reviews Review[]
+  hypotheses Hypothesis[]
+  events Event[]
+  reports Report[]
+  @@index([ownerId])
+}
+model Review {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId], references:[id], onDelete:Cascade)
+  product String
+  source String
+  published DateTime
+  rating Int?
+  text String
+  author String?
+  fingerprint String
+  analysis Json?
+  status String @default("Ожидает")
+  @@unique([projectId,fingerprint])
+  @@index([projectId,published])
+}
+model Hypothesis {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+  title String
+  problem String
+  status String @default("Backlog")
+  details Json
+  evidence String[]
+  reach Float
+  impact Float
+  confidence Float
+  effort Float
+}
+model Event {
+  id String @id @default(cuid())
+  projectId String
+  userId String
+  project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+  type String
+  params Json
+  createdAt DateTime @default(now())
+  @@index([type,createdAt])
+}
+model Report {
+  id String @id @default(cuid())
+  projectId String
+  project Project @relation(fields:[projectId],references:[id],onDelete:Cascade)
+  snapshot Json
+  createdAt DateTime @default(now())
+}
