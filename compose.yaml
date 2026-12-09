@@ -16,6 +16,7 @@ services:
     build: .
     env_file: .env
     environment:
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?Set NEXTAUTH_SECRET in .env}
       DATABASE_URL: postgresql://painradar:${POSTGRES_PASSWORD}@db:5432/painradar
     depends_on:
       db:

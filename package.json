@@ -7,7 +7,8 @@
     "test": "tsx --test src/lib/*.test.ts",
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "node scripts/start-local.mjs",
+    "start:production": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -28,7 +29,6 @@
     "@radix-ui/react-slot": "^1.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "exceljs": "^4.4.0",
     "lucide-react": "^1.86.0",
     "next": "^16.4.6",
     "next-auth": "^4.24.15",
@@ -39,6 +39,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-is": "^19.3.1",
+    "read-excel-file": "^9.3.25",
     "recharts": "^3.11.3",
     "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
@@ -60,9 +61,6 @@
   },
   "private": true,
   "overrides": {
-    "exceljs": {
-      "uuid": "11.1.1"
-    },
     "effect": "3.22.6"
   }
 }

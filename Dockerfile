@@ -5,4 +5,4 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npx prisma generate && npm run build
-CMD ["sh","-c","npx prisma migrate deploy && npm start"]
+CMD ["sh","-c","npx prisma migrate deploy && npm run start:production"]
